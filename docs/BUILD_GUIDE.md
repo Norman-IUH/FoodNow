@@ -47,7 +47,7 @@ Lấy URL được in ra và kiểm tra `<URL>/api/foods`. URL tạm dừng ho�
 ## Android APK qua EAS
 
 1. Đăng nhập Expo CLI vào tài khoản có quyền trên project FoodNow. Kiểm tra liên kết bằng `npx eas-cli@latest project:info`.
-2. Đặt `EXPO_PUBLIC_API_URL` trong EAS Preview thành URL HTTPS có hậu tố `/api`. Tham khảo `.env.preview.example`. Profile Preview bỏ qua dotenv cục bộ và yêu cầu tên miền HTTPS cố định. URL LAN, localhost và các miền Quick Tunnel được liệt kê trong app.config.js sẽ bị từ chối.
+2. Đặt URL API bằng `npx eas-cli@latest env:set preview --name EXPO_PUBLIC_API_URL --value https://TEN-MIEN/api --visibility plaintext`. Thay `TEN-MIEN` bằng tên miền HTTPS đã xác minh. Profile Preview bỏ qua dotenv cục bộ và yêu cầu tên miền HTTPS cố định. URL LAN, localhost và các miền Quick Tunnel được liệt kê trong app.config.js sẽ bị từ chối.
 3. Chạy `npx eas-cli@latest build --platform android --profile preview`. Chọn tạo hoặc dùng Android keystore trong EAS.
 4. Sau khi EAS báo thành công, lấy link APK, cài trên Android và thử qua 4G/5G. Đăng nhập, tải món và đặt đơn trước khi chia sẻ link artifact.
 

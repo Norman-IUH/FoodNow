@@ -13,6 +13,6 @@
 | 9 | Responsive xoay ngang/tablet/iPad | Đạt web, chưa kiểm chứng native | `src/components/ui.tsx` đổi số cột theo chiều rộng. Playwright kiểm tra ba kích thước. |
 | 10 | Build và phân phối qua internet | Chưa đạt | `eas.json` có profile APK Preview. Project Expo đã liên kết. Chờ API HTTPS cố định, APK đã ký và link tải. |
 | 11 | Chạy trên thiết bị thật | Chưa kiểm chứng | Chờ cài APK hoặc chạy Expo Go trên thiết bị thật. [Quy trình](BUILD_GUIDE.md) |
-| 12 | Source GitHub | Chưa đạt | Repo Git cục bộ chưa có remote xác minh. Chờ đăng nhập GitHub, repo đích và push. |
+| 12 | Source GitHub | Đã push, chờ cấp quyền chấm | Nhánh `main` đã được push lên repo riêng tư. Cần mời tài khoản GitHub của giảng viên nếu nộp link này. [FoodNow](https://github.com/Norman-IUH/FoodNow) |
 
 Quy mô nhóm tối đa hai sinh viên và thời gian ba tuần cần được nhóm xác nhận riêng.
