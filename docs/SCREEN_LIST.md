@@ -1,0 +1,17 @@
+# Danh sách màn hình
+
+1. Giới thiệu (/)
+2. Đăng nhập (/login)
+3. Đăng ký (/register)
+4. Trang chủ (/home)
+5. Tìm món (/search)
+6. Nhà hàng (/restaurant/:id)
+7. Chi tiết món (/food/:id)
+8. Yêu thích (/favorites)
+9. Giỏ hàng (/cart)
+10. Thanh toán (/checkout)
+11. Đặt hàng thành công (/success/:id)
+12. Lịch sử (/orders)
+13. Chi tiết đơn (/order/:id)
+14. Tài khoản và địa chỉ (/profile)
+15. Gợi ý món (/assistant)

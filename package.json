@@ -1,0 +1,53 @@
+{
+  "name": "foodnow",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@expo/metro-runtime": "~57.0.18",
+    "@expo/vector-icons": "^15.0.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@reduxjs/toolkit": "^2.14.0",
+    "@tamagui/config": "^3.2.3",
+    "@tanstack/react-query": "^5.107.1",
+    "axios": "^1.21.0",
+    "cors": "^2.8.6",
+    "expo": "~57.0.32",
+    "expo-constants": "~57.0.23",
+    "expo-linking": "~57.0.13",
+    "expo-router": "~57.0.30",
+    "expo-secure-store": "~57.0.4",
+    "expo-splash-screen": "~57.0.11",
+    "expo-status-bar": "~57.0.1",
+    "express": "^5.3.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-reanimated": "4.5.1",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-screens": "~4.26.0",
+    "react-native-web": "^0.21.2",
+    "react-native-worklets": "0.10.1",
+    "react-redux": "^9.3.1",
+    "tamagui": "^3.2.3"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.2",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~57.0.2",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "api": "node backend/index.mjs",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit",
+    "lint": "expo lint"
+  },
+  "private": true,
+  "overrides": {
+    "react-dom": "$react-dom"
+  }
+}

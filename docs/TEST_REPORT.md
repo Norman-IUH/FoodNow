@@ -1,0 +1,48 @@
+# Báo cáo kiểm thử FoodNow — iteration 5
+
+Ngày 07/11/2026. Expo SDK 57.
+
+| Kiểm tra | Kết quả |
+| --- | --- |
+| npm ci | Cài lại từ lockfile thành công. |
+| npm run typecheck / npm run lint | Exit 0 cho cả hai. |
+| npm test | 8/8 nhóm qua, gồm khôi phục checkout, giá, khuyến mãi, dữ liệu theo tài khoản, chấm điểm tiếng Việt và REST API. |
+| npx expo install --check | Phiên bản native tương thích SDK 57. |
+| Android export | Xuất bundle Hermes thành công với EXPO_PUBLIC_API_URL là HTTPS. Config Preview đã từ chối URL HTTP trong kiểm thử. |
+| HTTPS | Qua Quick Tunnel, GET /api/foods trả 30 món có URL ảnh riêng. Ảnh mẫu trả 200. Backend demo dùng file dữ liệu riêng. |
+| Web | Playwright mở đủ 15 route, không có pageerror. |
+| Checkout E2E | Đăng nhập → giỏ → áp FOODNOW10 → POST đã lưu nhưng chặn phản hồi → rời màn hình → mở lại giỏ → đối chiếu → nhận đúng mã đơn cũ. Tổng 50.100đ cho một phần cơm. Sau đó chuyển trạng thái giao mô phỏng. |
+| Responsive | 390×844, 844×390 và 1024×768 không tràn ngang. Đã xem ảnh chụp bản mobile. |
+| Gợi ý | “Bữa tối món chay dưới 45 nghìn” trả 5 món kèm lý do và điểm. |
+
+Chưa có Expo/GitHub CLI đăng nhập, thiết bị native kết nối, APK ký hoặc link GitHub. Quick Tunnel chỉ là API demo tạm thời. Cần URL ổn định và thiết bị thật để xác minh tiêu chí phân phối. Xem BUILD_GUIDE.md.
+
+npm ci báo 14 cảnh báo dependency gồm 11 moderate, 3 high. Cần kiểm tra mức ảnh hưởng và bản vá tương thích trước khi đưa backend ra sử dụng lâu dài.
+
+
+ChatGPT đã đối chiếu execution record và chấp nhận source iteration 5. Việc triển khai, APK đã ký và thiết bị thật vẫn chờ xác minh.
+
+
+## Iteration 6 · 07/11/2026
+
+- TypeScript, lint, kiểm tra dependency SDK 57 và 9/9 bài kiểm thử đều qua.
+- Test REST mở lại API từ cùng file dữ liệu và xác nhận tổng tiền, trạng thái đơn đã lưu. Chưa kiểm tra volume của host bên ngoài.
+- Android export thành công với tên miền HTTPS mẫu để kiểm tra cấu hình. Chưa tạo APK có ký.
+- Preview chặn HTTP, localhost, IP, hậu tố LAN và các miền Quick Tunnel đã liệt kê. Cần xác nhận tên miền thật truy cập được trước khi chạy EAS.
+
+### Kiểm tra dependency
+
+npm audit báo 14 mục trong cây dependency. Ba mục mức cao cùng liên quan đến chuỗi Expo Router → query-string → decode-uri-component. Đây là rủi ro ứng dụng bị chậm hoặc treo khi phân tích URL mã hóa bất thường. Backend Express chỉ dùng Express và CORS, nên chuỗi Expo Router không nằm trong đường xử lý request của API. Các mục còn lại liên quan đến công cụ lint, glob và fingerprint. Cấu hình SDK 57 và lockfile được giữ nguyên vì npm audit đề xuất đổi phiên bản major và bản decoder đã vá chuyển sang ESM trong khi query-string hiện dùng CommonJS. Xem [advisory về decoder](https://github.com/advisories/GHSA-qr28-fpjm-wq7f).
+
+Expo và GitHub CLI chưa đăng nhập. Git local chưa có danh tính tác giả hoặc remote. Còn cần host có ổ dữ liệu bền vững, APK được ký, thiết bị thật và link GitHub.
+
+- Web E2E iteration 6 đi qua 15 route ở ba kích thước 390×844, 844×390 và 1024×768. Đã kiểm tra nhãn mô phỏng, áp mã giảm giá, khôi phục đúng đơn FN-73FC6B0F sau mất phản hồi, đổi trạng thái và xem lịch sử. Tổng tiền 50.100đ.
+
+## Chuẩn bị bản phát hành · 07/11/2026
+
+- TypeScript, ESLint, 10/10 test Node và kiểm tra dependency Expo đều qua.
+- Test API xác nhận CORS theo cấu hình, mã 429 cùng Retry-After khi vượt giới hạn và vẫn tải được catalog. Test REST xác nhận lấy lại đơn đã lưu.
+- Playwright chạy đủ 15 route và ba kích thước 390×844, 844×390 và 1024×768 với Reduced Motion giả lập. Luồng checkout mất phản hồi rồi mở lại trả đúng mã đơn, tổng 50.100đ và hiển thị được lịch sử.
+- Android Hermes export qua với URL HTTPS mẫu. Project Expo đã liên kết với @n0rman/foodnow. Cần URL backend thật trước khi phát hành APK.
+- npm audit vẫn báo 14 mục, gồm ba mục mức cao trong cùng chuỗi decoder của Expo Router. Giữ SDK 57 vì bản sửa do audit đề xuất yêu cầu đổi phiên bản major.
+- Thiết bị thật, APK có ký và link GitHub còn chờ xác minh.

@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "FoodNow",
+    "slug": "foodnow",
+    "version": "1.0.0",
+    "scheme": "foodnow",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "vn.edu.iuh.foodnow"
+    },
+    "android": {
+      "package": "vn.edu.iuh.foodnow",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF8EF",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#FFF8EF"
+        }
+      ],
+      "expo-secure-store"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "fd9fc375-b236-48d2-b442-27c71ae931da"
+      }
+    },
+    "owner": "n0rman"
+  }
+}
