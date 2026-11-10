@@ -1,6 +1,8 @@
-# Báo cáo kiểm thử FoodNow — iteration 5
+# Báo cáo kiểm thử FoodNow
 
-Ngày 07/11/2026. Expo SDK 57.
+## Iteration 5 · 07/11/2026
+
+Expo SDK 57.
 
 | Kiểm tra | Kết quả |
 | --- | --- |
@@ -43,6 +45,12 @@ Expo và GitHub CLI chưa đăng nhập. Git local chưa có danh tính tác gi�
 - TypeScript, ESLint, 10/10 test Node và kiểm tra dependency Expo đều qua.
 - Test API xác nhận CORS theo cấu hình, mã 429 cùng Retry-After khi vượt giới hạn và vẫn tải được catalog. Test REST xác nhận lấy lại đơn đã lưu.
 - Playwright chạy đủ 15 route và ba kích thước 390×844, 844×390 và 1024×768 với Reduced Motion giả lập. Luồng checkout mất phản hồi rồi mở lại trả đúng mã đơn, tổng 50.100đ và hiển thị được lịch sử.
-- Android Hermes export qua với URL HTTPS mẫu. Project Expo đã liên kết với @n0rman/foodnow. Cần URL backend thật trước khi phát hành APK.
+- Android Hermes export qua với URL HTTPS mẫu. Project Expo đã liên kết với `@n0rman/foodnow`.
 - npm audit vẫn báo 14 mục, gồm ba mục mức cao trong cùng chuỗi decoder của Expo Router. Giữ SDK 57 vì bản sửa do audit đề xuất yêu cầu đổi phiên bản major.
-- Thiết bị thật, APK có ký và link GitHub còn chờ xác minh.
+
+## API và mã nguồn bản phát hành · 07/11/2026
+
+- API Railway trả 30 món, ảnh JPEG mẫu trả HTTP 200 và yêu cầu xem đơn thiếu đăng nhập trả HTTP 401. [Catalog HTTPS](https://foodnow-api-production.up.railway.app/api/foods)
+- Tạo đơn thử `FN-C6B8D613` với mã `FOODNOW10`. Yêu cầu lặp lại trả cùng mã đơn. Khởi động lại dịch vụ và lấy lại được đúng đơn, tổng 85.200đ và trạng thái “Đang chuẩn bị”. Dịch vụ chạy một replica và ghi vào volume `/data`.
+- Đã kiểm tra source trên nhánh `main` của repo riêng tư. [FoodNow](https://github.com/Norman-IUH/FoodNow)
+- EAS Preview tạo APK Android 1.0.0 (`vn.edu.iuh.foodnow`) từ commit `b81d19a`. Đã tải tệp, kiểm tra tính toàn vẹn ZIP, khối chữ ký APK và URL API Railway trong bundle Hermes. Còn kiểm thử cài đặt và luồng đặt món trên Android thật. [Bản build Expo](https://expo.dev/accounts/n0rman/projects/foodnow/builds/eb1481b4-f6ca-4645-9781-7ed3da50fb3e)

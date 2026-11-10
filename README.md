@@ -23,6 +23,8 @@ Tài khoản demo: `demo@foodnow.vn` / `FoodNow123`. Mã giảm giá `FOODNOW10`
 
 ## Kiểm tra và báo cáo
 
+Bản Android 1.0.0 dùng API HTTPS trên Railway. [Tải APK](https://expo.dev/artifacts/eas/rfJqbSdV9-2khRac-bABkgGo3ClUnZuDPY0AuBKM6Vg.apk) · [Bản build Expo](https://expo.dev/accounts/n0rman/projects/foodnow/builds/eb1481b4-f6ca-4645-9781-7ed3da50fb3e)
+
 ```sh
 npm run typecheck
 npm run lint

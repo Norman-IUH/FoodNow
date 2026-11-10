@@ -29,6 +29,9 @@ Dùng cổng do host cấp nếu host tự quản lý PORT. Khởi chạy bằng
 Tạo đơn demo qua HTTPS, ghi lại mã, restart dịch vụ rồi đăng nhập và mở lại cùng mã đơn. Kiểm tra từ mạng di động trước khi gắn tên miền vào EAS Preview.
 
 Nếu dùng Railway, chọn repo FoodNow, đặt Start Command thành `npm run api`, mount volume tại `/data` và đặt `FOODNOW_DATA_FILE=/data/data.json`. Giữ một replica và tạo domain HTTPS trong Public Networking. Gói Free có hỗ trợ volume trong giới hạn tài khoản. Kiểm tra tín dụng và giới hạn trong dashboard trước khi bật dịch vụ. [Giới hạn Railway](https://docs.railway.com/pricing/plans) · [Volume Railway](https://docs.railway.com/volumes/reference)
+
+Bản demo dùng dịch vụ `foodnow-api`, một replica, và volume tại `/data`. URL gốc cho app là `https://foodnow-api-production.up.railway.app/api`. [Kiểm tra danh sách món](https://foodnow-api-production.up.railway.app/api/foods)
+
 Có thể thử Cloudflare Quick Tunnel với dữ liệu riêng trên Windows. Chạy trong hai terminal ở FoodNow:
 
 ```powershell
