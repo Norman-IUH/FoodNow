@@ -54,3 +54,23 @@ Expo và GitHub CLI chưa đăng nhập. Git local chưa có danh tính tác gi�
 - Tạo đơn thử `FN-C6B8D613` với mã `FOODNOW10`. Yêu cầu lặp lại trả cùng mã đơn. Khởi động lại dịch vụ và lấy lại được đúng đơn, tổng 85.200đ và trạng thái “Đang chuẩn bị”. Dịch vụ chạy một replica và ghi vào volume `/data`.
 - Đã kiểm tra source trên nhánh `main` của repo riêng tư. [FoodNow](https://github.com/Norman-IUH/FoodNow)
 - EAS Preview tạo APK Android 1.0.0 (`vn.edu.iuh.foodnow`) từ commit `b81d19a`. Đã tải tệp, kiểm tra tính toàn vẹn ZIP, khối chữ ký APK và URL API Railway trong bundle Hermes. Còn kiểm thử cài đặt và luồng đặt món trên Android thật. [Bản build Expo](https://expo.dev/accounts/n0rman/projects/foodnow/builds/eb1481b4-f6ca-4645-9781-7ed3da50fb3e)
+
+## Kiểm tra sau sự cố Windows · 10/11/2026
+
+Lúc bắt đầu, Git sạch và nhánh `main` tại máy trùng GitHub. Web và API cục bộ chưa chạy. `npm ci` cài lại từ lockfile thành công. Chưa thấy bằng chứng mất source hoặc lỗi dữ liệu do sự cố.
+
+| Kiểm tra | Kết quả |
+| --- | --- |
+| `npm ci`, `npm run typecheck`, `npm run lint` | PASS. |
+| `npm test` | PASS 10/10, gồm tổng tiền, gợi ý, khôi phục checkout, sở hữu đơn, 401/409/429 và lưu đơn qua restart API cục bộ. |
+| `npx expo install --check`, `npx expo-doctor` | PASS sau khi khai báo trực tiếp `expo-font` phiên bản tương thích SDK 57. Expo Doctor từ 20/21 lên 21/21. |
+| Android export | PASS với URL HTTPS Railway, dùng Hermes. |
+| `START_FOODNOW.ps1` | PASS trên Windows PowerShell. Mở Express và Expo Web, in URL/log. Chạy lần hai báo cổng bận và giữ nguyên PID hai tiến trình. |
+| Playwright | PASS 15 route và ba kích thước 390×844, 844×390, 1024×768. Checkout mất phản hồi sau khi API lưu, lần thử lại trả đúng đơn `FN-3E2BEDF9`, tổng 50.100đ. Đã kiểm tra trạng thái giao hàng demo và 5 gợi ý. |
+| Playwright tài khoản và lỗi | PASS đăng ký, đăng xuất, khôi phục phiên và địa chỉ sau reload, thử lại khi catalog trả 429 và 500. |
+| Playwright tìm kiếm và giỏ | PASS tìm không dấu, lọc theo giá, lưu yêu thích, khôi phục ghi chú và số lượng sau reload, đổi số lượng và xóa món. |
+| Railway | Deployment SUCCESS. HTTPS trả 6 quán và 30 món, JPEG mẫu trả 200, đơn hàng thiếu xác thực trả 401. Dùng bản ghi kiểm thử restart ngày 07/11 ở trên cho tiêu chí lưu trữ qua restart Railway. |
+| GitHub và Expo | Repo riêng tư. EAS build 1.0.0 vẫn FINISHED và APK tải được. SHA-256 của bản trên máy trùng lần tải ban đầu. Log Gradle xác nhận APK cũ đã đóng gói `expo-font` 57.0.4. Giữ bản APK này. |
+| Android thật | CHƯA XÁC MINH. Cần cài APK và thử đăng nhập, xem món, đặt đơn và xoay màn hình trên điện thoại. |
+
+`npm audit --json` còn 12 mục (9 moderate, 3 high), trong đó 3 mục high thuộc cùng chuỗi decoder của Expo Router. `npm audit --omit=dev` còn 7 mục trong cây dependency dùng cho cả Expo và API. Bản sửa major được audit đề xuất nằm ngoài SDK 57. Đã kiểm tra Git không theo dõi file môi trường cục bộ, keystore hoặc dữ liệu đơn. Test có ghi đơn dùng API cục bộ và file dữ liệu thử riêng.

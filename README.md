@@ -4,7 +4,16 @@
 
 ## Chạy
 
-Yêu cầu Node.js 22.13 trở lên. Mở hai terminal trong thư mục FoodNow.
+Yêu cầu Node.js 22.13 trở lên. Trên Windows, mở PowerShell trong thư mục FoodNow:
+
+```powershell
+npm ci
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\START_FOODNOW.ps1
+```
+
+Chỉ cần chạy lại lệnh thứ hai sau khi khởi động lại Windows. Script in địa chỉ web, API, vị trí log và lệnh dừng đúng hai tiến trình vừa mở. Mở [FoodNow trên máy này](http://127.0.0.1:8081) sau khi script báo sẵn sàng. Nếu cổng đã có tiến trình sử dụng, kiểm tra tiến trình đó trước khi thử lại.
+
+Cách chạy thủ công dùng hai terminal trong thư mục FoodNow:
 
 ```sh
 npm ci
