@@ -45,7 +45,7 @@ Script Windows bật chế độ demo cục bộ với mật khẩu 1–128 ký 
 
 ## Kiểm tra và báo cáo
 
-Bản Android 1.0.0 dùng API HTTPS trên Railway. [Tải APK sửa checkout](https://expo.dev/artifacts/eas/LxdY_EO_pfu6k6yRhJMzZbDg4v3Db7li39QSwurjbPk.apk) · [Danh sách build Expo](https://expo.dev/accounts/n0rman/projects/foodnow/builds)
+Bản nộp Android 1.0.0 dùng API HTTPS trên Railway. Expo ghi nhận bản tải hết hạn ngày 14/12/2026. [Tải APK](https://expo.dev/artifacts/eas/ZN14wq1OF6GCab8GHZp0rY-uDgVYqaxWEOqQAlVV1Qw.apk) · [Bản build Expo](https://expo.dev/accounts/n0rman/projects/foodnow/builds/6ee7ecdd-8062-46c0-9896-745fd946e24a)
 
 Khi build APK Preview, dùng `EXPO_PUBLIC_API_URL=https://foodnow-api-production.up.railway.app/api` trong môi trường EAS Preview, rồi chạy `npx eas-cli@latest build --platform android --profile preview`. Bản cài đặt gọi API HTTPS trên Railway. Tài khoản, phiên và đơn hàng được lưu trong `/data/data.json` trên volume Railway của một replica.
 

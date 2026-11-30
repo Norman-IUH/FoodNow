@@ -9,10 +9,10 @@
 | 5 | AI basic | Đạt phần gợi ý theo luật | `shared/recommend.mjs` xếp hạng theo ngân sách, khẩu vị và bữa ăn. Có test tiếng Việt. Cần xác nhận nếu giảng viên yêu cầu mô hình học máy. [Thuật toán](AI_EXPLANATION.md) |
 | 6 | Redux Toolkit hoặc TanStack Query | Đạt | `src/store` quản lý giỏ và checkout. `src/app/_layout.tsx` tạo QueryClient. Test Redux và E2E xác nhận khôi phục giỏ/đơn. |
 | 7 | Tamagui | Đạt | `src/components/ui.tsx`, `src/theme/config.ts` và root layout cung cấp component và theme. |
-| 8 | Animation basic | Đạt phần source và web | `src/features/catalog.tsx` tạo phản hồi thêm giỏ. `src/app/_layout.tsx` điều chỉnh chuyển màn hình theo Reduced Motion. |
+| 8 | Animation basic | Đã kiểm tra phản hồi trên web | `src/features/catalog.tsx` tạo phản hồi thêm giỏ. `src/app/_layout.tsx` điều chỉnh chuyển màn hình theo Reduced Motion. Kiểm thử web xác nhận phản hồi xuất hiện khi bật hiệu ứng. |
 | 9 | Responsive xoay ngang/tablet/iPad | Đạt web, chưa kiểm chứng native | `src/components/ui.tsx` đổi số cột theo chiều rộng. Playwright kiểm tra ba kích thước. |
-| 10 | Build và phân phối qua internet | Đạt | EAS Preview tạo APK Android đã ký. Đã tải và kiểm tra gói chứa URL API Railway. [Bản build](https://expo.dev/accounts/n0rman/projects/foodnow/builds/eb1481b4-f6ca-4645-9781-7ed3da50fb3e) |
-| 11 | Chạy trên thiết bị thật | Chưa kiểm chứng | Chờ cài APK hoặc chạy Expo Go trên thiết bị thật. [Quy trình](BUILD_GUIDE.md) |
+| 10 | Build và phân phối qua internet | Đạt | `eas.json` dùng profile Preview để tạo APK. Gói từ commit `f37b0ab` có khối chữ ký Android và chứa URL Railway. [Bản build](https://expo.dev/accounts/n0rman/projects/foodnow/builds/6ee7ecdd-8062-46c0-9896-745fd946e24a) |
+| 11 | Chạy trên thiết bị thật | Người dùng xác nhận bản trước | Các màn hình nằm trong `src/app/`. Chưa cài lại APK nộp bài trên máy thật trong đợt này. [Quy trình](BUILD_GUIDE.md) |
 | 12 | Source GitHub | Đã push, chờ cấp quyền chấm | Nhánh `main` đã được push lên repo riêng tư. Cần mời tài khoản GitHub của giảng viên nếu nộp link này. [FoodNow](https://github.com/Norman-IUH/FoodNow) |
 
 Quy mô nhóm tối đa hai sinh viên và thời gian ba tuần cần được nhóm xác nhận riêng.

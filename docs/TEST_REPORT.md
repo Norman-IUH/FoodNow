@@ -1,5 +1,16 @@
 # Báo cáo kiểm thử FoodNow
 
+## Bản nộp bài · 30/11/2026
+
+- Commit ứng dụng `f37b0ab`. TypeScript, ESLint, 12/12 Node tests, Expo Doctor 21/21 và kiểm tra tương thích dependencies đều qua.
+- Playwright mở 15 route. Đăng ký, kiểm tra email sai, đăng nhập lại, danh sách quán, tìm món không dấu, lọc giá, yêu thích và giỏ hàng sau reload đều qua. Xác nhận phản hồi thêm vào giỏ khi bật hiệu ứng. Trang chủ không tràn ngang ở 390×844, 844×390 và 1024×768. Đây là kích thước trình duyệt.
+- Playwright chặn phản hồi sau khi server cục bộ lưu đơn. App tự đối chiếu đơn `FN-CE1BC72B` trị giá 54.000đ với đúng một POST. Đã mở lịch sử, chi tiết, mô phỏng chuyển trạng thái và kiểm tra bốn gợi ý đúng cho “cơm dưới 50k”.
+- Railway HTTPS trả 30 món, 6 quán và ảnh JPEG. Đăng ký, đăng nhập, tạo đơn, gửi lại cùng mã, đọc lịch sử và chi tiết, đăng xuất đều qua. Đơn thử `FN-17749678` xuất hiện một lần. [Backend](https://foodnow-api-production.up.railway.app/api/foods)
+- Người dùng xác nhận bản trước chạy ổn định trên Android thật. Đợt này chưa cài lại bản nộp trên thiết bị thật.
+- Expo Preview FINISHED từ commit `f37b0ab`. Tải được tệp APK trực tiếp, xác nhận tính toàn vẹn ZIP, khối chữ ký và URL API Railway. [Bản build](https://expo.dev/accounts/n0rman/projects/foodnow/builds/6ee7ecdd-8062-46c0-9896-745fd946e24a)
+- npm audit còn 8 mục moderate và 3 mục high. Các mục high thuộc chuỗi phụ thuộc Expo Router, query-string và decode-uri-component.
+- Dọn `.expo/` (cache Expo), `.playwright-cli/` (log và snapshot tạm) và `dist/` (bản export cũ). Dung lượng toàn thư mục từ 476.036.230 xuống 469.734.373 byte tại thời điểm dọn, gồm khoảng 467 MB dependencies cài tại máy. Các công cụ có thể tạo lại cache khi chạy kiểm thử.
+
 ## Iteration 5 · 07/11/2026
 
 Expo SDK 57.
