@@ -15,7 +15,7 @@ const entries = (foods: Food[]) => foods.map(food => ({ food }));
 const normalized = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('đ', 'd');
 
 export function Onboarding() {
-  return <Page><Panel dark><Text color={colors.peach} fontWeight="700">FOODNOW / GIAO MÓN DEMO</Text>
+  return <Page><Panel dark>
     <Text color={colors.white} fontSize={38} fontWeight="800">Món ngon, ngay hôm nay.</Text>
     <Text color={colors.white} fontSize={17}>Khám phá thực đơn, lưu món yêu thích và đặt bữa theo ngân sách của bạn.</Text>
     <Action onPress={() => router.replace('/home')}>Bắt đầu khám phá</Action>
@@ -27,7 +27,6 @@ export function Home() {
   const restaurants = useQuery({ queryKey: ['restaurants'], queryFn: () => get<Restaurant[]>('/restaurants') });
   const count = useClient(s => s.cart.reduce((sum, line) => sum + line.quantity, 0));
   return <Page><Panel dark>
-    <Text color={colors.peach} fontWeight="700">FOODNOW  /  THỰC ĐƠN SÀI GÒN</Text>
     <Text color={colors.white} fontSize={34} fontWeight="800">Hôm nay ăn gì?</Text>
     <Text color={colors.white} fontSize={16}>Khám phá thực đơn · Giảm 10% với FOODNOW10.</Text>
     <XStack gap={8} flexWrap="wrap">
@@ -38,7 +37,7 @@ export function Home() {
   </Panel>
     <Title>Danh mục</Title><XStack flexWrap="wrap" gap={8}>{[...new Set(menu.data?.map(food => food.category))].map(category =>
       <Action secondary key={category} onPress={() => router.push({ pathname: '/search', params: { category } })}>{category}</Action>)}</XStack>
-    <Title>Quán nổi bật</Title>
+    <Title>Khám phá nhà hàng</Title>
     <Feedback loading={restaurants.isPending} error={restaurants.error} retry={() => void restaurants.refetch()} />
     {restaurants.data && <RestaurantGrid items={restaurants.data} />}
     <Title>Món nổi bật</Title><Feedback loading={menu.isPending} error={menu.error} retry={() => void menu.refetch()} />
@@ -125,8 +124,8 @@ export function Assistant() {
   const menu = useFoods();
   const [input, setInput] = useState('');
   const [prompt, setPrompt] = useState('');
-  return <Page><Title>FoodNow AI · Hôm nay ăn gì?</Title>
-    <Copy>Xếp hạng theo giá, khẩu vị, bữa ăn và nhóm món. Ví dụ: “Bữa tối món chay dưới 45k”.</Copy>
+  return <Page><Title>Gợi ý món</Title>
+    <Copy>Ví dụ: “Cơm dưới 50k”.</Copy>
     <Field label="Bạn muốn ăn gì?" value={input} onChangeText={setInput} />
     <Action disabled={!input.trim() || !menu.data} onPress={() => setPrompt(input.trim())}>Tìm món phù hợp</Action>
     <Feedback loading={menu.isPending} error={menu.error} retry={() => void menu.refetch()} />

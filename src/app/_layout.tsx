@@ -11,7 +11,7 @@ const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false,
 const titles = {
   index: 'FoodNow', login: 'Đăng nhập', register: 'Đăng ký', search: 'Tìm món',
   'restaurant/[id]': 'Nhà hàng', 'food/[id]': 'Chi tiết món', cart: 'Giỏ hàng', checkout: 'Thanh toán',
-  'success/[id]': 'Đặt hàng thành công', 'order/[id]': 'Chi tiết đơn', assistant: 'FoodNow AI',
+  'success/[id]': 'Đặt hàng thành công', 'order/[id]': 'Chi tiết đơn', assistant: 'Gợi ý món',
 };
 function Hydrated({ children }: { children: ReactNode }) {
   const ready = useClient(state => state.ready);

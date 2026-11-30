@@ -11,12 +11,16 @@ const criteria = [
   [/\b(cay|cay nong)\b/, 'cay', 5],
   [/\b(giai khat|do uong|nuoc uong)\b/, 'giải khát', 4],
 ];
+const namedTypes = [
+  /\bcom\b/, /\bpho\b(?! mai\b)/, /\bbun\b/, /\bhu tieu\b/,
+  /\bbanh mi\b/, /\bxoi\b/, /\bbanh bao\b/, /\bpizza\b/,
+  /\btra\b/, /\bca phe\b/, /\bnuoc cam\b/,
+];
 const categories = [
-  [/\b(com|gao)\b/, 'cơm'],
-  [/\b(pho|bun|hu tieu|mon nuoc)\b/, 'món nước'],
-  [/\b(banh mi|xoi|banh bao)\b/, 'ăn sáng'],
-  [/\b(pizza)\b/, 'ăn vặt'],
-  [/\b(tra|ca phe|nuoc cam)\b/, 'đồ uống'],
+  [/\bmon nuoc\b/, 'món nước'],
+  [/\b(mon chay|an chay|do chay)\b/, 'món chay'],
+  [/\b(mon an vat|do an vat)\b/, 'ăn vặt'],
+  [/\b(giai khat|do uong|nuoc uong)\b/, 'đồ uống'],
 ];
 
 function readBudget(query) {
@@ -36,18 +40,20 @@ export function recommend(foods, prompt) {
   const avoidSpicy = /\b(khong cay|it cay|khong an cay)\b/.test(query);
   const wants = criteria.filter(([pattern, tag]) => pattern.test(query) && !(avoidSpicy && tag === 'cay'));
   const wantedCategories = categories.filter(([pattern]) => pattern.test(query)).map(([, category]) => category);
+  const types = namedTypes.filter(pattern => pattern.test(query));
+  const words = new Set(query.split(/\W+/));
   return foods.filter(food => (budget === null || food.price <= budget) && (!avoidSpicy || !food.tags.includes('cay')))
+    .filter(food => (!types.length || types.some(pattern => pattern.test(normalize(food.name ?? '')))) &&
+      (!wantedCategories.length || wantedCategories.some(category => normalize(food.category ?? '') === normalize(category))))
     .map(food => {
       const matches = wants.filter(([, tag]) => food.tags.includes(tag));
       const category = wantedCategories.some(value => normalize(food.category ?? '') === normalize(value));
-      const nameMatch = normalize(food.name ?? '').split(' ').some(word => word.length > 2 && query.split(' ').includes(word));
+      const nameMatch = normalize(food.name ?? '').split(' ').some(word => word.length > 2 && words.has(word));
       const score = matches.reduce((sum, [, , weight]) => sum + weight, 0) + (category ? 3 : 0) + (nameMatch ? 2 : 0);
       const reason = [
         matches.length ? matches.map(([, tag]) => tag).join(', ') : '',
-        category ? 'Đúng nhóm món' : '',
-        budget !== null ? 'Trong ngân sách' : '',
         avoidSpicy ? 'Không cay' : '',
-      ].filter(Boolean).join(' · ') || 'Lựa chọn giá dễ chịu trong thực đơn';
+      ].filter(Boolean).join(' · ');
       return { food, reason, score };
     })
     .sort((a, b) => b.score - a.score || a.food.price - b.food.price)

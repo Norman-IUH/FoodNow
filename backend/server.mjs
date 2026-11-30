@@ -5,6 +5,7 @@ import { randomUUID, scryptSync, timingSafeEqual } from 'node:crypto';
 import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { foods, restaurants } from './catalog.mjs';
 import { totals, promotions } from '../shared/pricing.mjs';
+import { isValidEmail, isValidPassword } from '../shared/auth.mjs';
 
 const stages = ['Đã xác nhận', 'Đang chuẩn bị', 'Đang giao', 'Đã giao'];
 const hash = (password, salt) => scryptSync(password, salt, 32).toString('hex');
@@ -29,7 +30,8 @@ function limitPerMinute(limit) {
   };
 }
 
-export function createApp(file = new URL('./data.json', import.meta.url)) {
+export function createApp(file = new URL('./data.json', import.meta.url), { demo = false } = {}) {
+  const minPassword = demo ? 1 : 8;
   let db;
   try {
     db = JSON.parse(readFileSync(file, 'utf8'));
@@ -80,10 +82,11 @@ export function createApp(file = new URL('./data.json', import.meta.url)) {
   api.post('/auth/register', (req, res) => {
     const { email, name, password } = req.body ?? {};
     const normalized = emailOf(email);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized) || normalized.length > 254 ||
-        !clean(name, 80) || typeof password !== 'string' || password.length < 8 || password.length > 128) {
-      return fail(res, 400, 'Nhập tên, email hợp lệ và mật khẩu từ 8 đến 128 ký tự.');
+    if (!isValidEmail(normalized)) {
+      return fail(res, 400, 'Email không hợp lệ.');
     }
+    if (!clean(name, 80)) return fail(res, 400, 'Nhập tên hiển thị.');
+    if (!isValidPassword(password, minPassword)) return fail(res, 400, `Mật khẩu phải có từ ${minPassword} đến 128 ký tự.`);
     if (db.users.some(user => user.email === normalized)) return fail(res, 409, 'Email đã được đăng ký.');
     const salt = randomUUID();
     const user = { id: randomUUID(), email: normalized, name: clean(name, 80), salt, password: hash(password, salt) };
@@ -93,7 +96,7 @@ export function createApp(file = new URL('./data.json', import.meta.url)) {
   api.post('/auth/login', (req, res) => {
     const { email, password } = req.body ?? {};
     const user = db.users.find(item => item.email === emailOf(email));
-    if (!user || typeof password !== 'string' || password.length > 128 ||
+    if (!user || !isValidPassword(password, minPassword) ||
         !timingSafeEqual(Buffer.from(hash(password, user.salt), 'hex'), Buffer.from(user.password, 'hex'))) {
       return fail(res, 401, 'Email hoặc mật khẩu chưa đúng.');
     }

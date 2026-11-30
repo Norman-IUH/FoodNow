@@ -42,11 +42,12 @@ try {
     }
 
     New-Item -ItemType Directory -Path $logDir | Out-Null
-    foreach ($name in 'HOST', 'PORT', 'EXPO_PUBLIC_API_URL', 'EXPO_NO_DOTENV', 'CI') {
+    foreach ($name in 'HOST', 'PORT', 'EXPO_PUBLIC_API_URL', 'EXPO_NO_DOTENV', 'FOODNOW_DEMO', 'CI') {
         $originalEnv[$name] = [Environment]::GetEnvironmentVariable($name)
     }
     $env:HOST = '127.0.0.1'
     $env:PORT = '3001'
+    $env:FOODNOW_DEMO = '1'
     $env:EXPO_PUBLIC_API_URL = $api
     $env:EXPO_NO_DOTENV = '1'
     $env:CI = '1'

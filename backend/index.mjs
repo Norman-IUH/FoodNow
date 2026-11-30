@@ -9,4 +9,5 @@ if (file) {
   if (!isAbsolute(file)) throw new Error('FOODNOW_DATA_FILE phải là đường dẫn tuyệt đối.');
   accessSync(dirname(file), constants.W_OK);
 }
-createApp(file).listen(port, host, () => console.log(`FoodNow API · ${host}:${port}`));
+const demo = process.env.FOODNOW_DEMO === '1' && host === '127.0.0.1' && process.env.NODE_ENV !== 'production';
+createApp(file, { demo }).listen(port, host, () => console.log(`FoodNow API · ${host}:${port}`));

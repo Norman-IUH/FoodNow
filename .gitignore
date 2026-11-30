@@ -31,7 +31,10 @@ yarn-error.*
 *.pem
 
 # local env files
-.env*.local
+.env
+.env.*
+!.env.example
+!.env.preview.example
 
 # typescript
 *.tsbuildinfo
@@ -42,7 +45,12 @@ yarn-error.*
 
 backend/data.json
 backend/data.json.tmp
-.env
-
-
 .playwright-cli/
+.cache/
+coverage/
+*.apk
+*.aab
+*.zip
+*.tar.gz
+*.keystore
+*.log

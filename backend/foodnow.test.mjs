@@ -29,10 +29,49 @@ test('chấm điểm theo bữa ăn, khẩu vị và danh mục tiếng Việt',
   assert(dinner[0].food.tags.includes('ăn tối'));
   assert.equal(dinner[0].food.category, 'Món chay');
   assert(dinner[0].score >= 9);
-  assert(dinner[0].reason.includes('Trong ngân sách'));
+  assert(!dinner[0].reason.includes('Trong ngân sách'));
   assert(dinner.every(({ food }) => food.price <= 45000));
   assert.equal(recommend(foods, 'Cho tôi một ly trà dưới 35k')[0].food.category, 'Đồ uống');
   assert(recommend(foods, 'Ăn sáng tối đa 40000').every(({ food }) => food.price <= 40000));
+});
+
+test('gợi ý giới hạn đúng loại món và không thêm món ngoài yêu cầu', () => {
+  for (const [prompt, ids] of [
+    ['cơm dưới 50k', ['4-3', '1-1', '1-2', '1-3']],
+    ['phở dưới 50k', ['2-1', '2-2']],
+    ['bánh mì dưới 30k', ['3-1', '3-2', '3-3']],
+    ['món chay dưới 45k', ['4-1', '4-2', '4-3', '4-4']],
+    ['trà dưới 35k', ['6-1', '6-2', '6-3']],
+    ['phở dưới 10k', []],
+  ]) {
+    assert.deepEqual(recommend(foods, prompt).map(({ food }) => food.id).sort(), ids.sort(), prompt);
+  }
+  const mild = recommend(foods, 'không cay dưới 40k');
+  assert(mild.length > 0 && mild.every(({ food }) => !food.tags.includes('cay') && food.price <= 40000));
+});
+
+test('đăng ký và đăng nhập áp dụng giới hạn mật khẩu theo môi trường', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'foodnow-auth-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  for (const demo of [true, false]) {
+    const server = createApp(join(directory, demo + '.json'), { demo }).listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    try {
+      const api = axios.create({ baseURL: 'http://127.0.0.1:' + server.address().port + '/api', validateStatus: () => true });
+      const passwords = ['1', '123', 'abc123', 'x'.repeat(128), '', 'x'.repeat(129)];
+      for (const [i, password] of passwords.entries()) {
+        const email = `account${i}@example.com`;
+        const body = { email, name: 'Khách thử', password };
+        const accepted = i === 3 || (demo && i < 3);
+        assert.equal((await api.post('/auth/register', body)).status, accepted ? 200 : 400);
+        assert.equal((await api.post('/auth/login', { email, password })).status, accepted ? 200 : 401);
+        if (accepted) assert.equal((await api.post('/auth/register', body)).status, 409);
+      }
+      assert.equal((await api.post('/auth/register', { email: 'invalid', name: 'Test', password: 'Password1' })).data.message, 'Email không hợp lệ.');
+    } finally {
+      await new Promise(resolve => server.close(resolve));
+    }
+  }
 });
 
 test('REST lưu đơn, tính giá trên server, kiểm tra tài khoản và lỗi API', async t => {

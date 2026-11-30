@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { isAxiosError } from 'axios';
 import { XStack } from 'tamagui';
 import { totals } from '../../shared/pricing.mjs';
 import { Action, Copy, Feedback, Field, money, Page, Panel, Title } from '../components/ui';
@@ -64,10 +65,21 @@ function CheckoutForm({ session }: { session: Session }) {
       if (store.getState().client.session?.token !== session.token) {
         throw new Error('Phiên đăng nhập đã thay đổi. Hãy đăng nhập lại.');
       }
-      return (await api.post<Order>('/orders', attempt)).data;
+      try {
+        return (await api.post<Order>('/orders', attempt)).data;
+      } catch (error) {
+        if (isAxiosError(error) && (!error.response || error.response.status >= 500) &&
+            store.getState().client.session?.token === session.token) {
+          // The server may have saved the order before the response was lost.
+          const orders = await get<Order[]>('/orders').catch(() => undefined);
+          const saved = orders?.find(order => order.requestId === attempt.requestId);
+          if (saved) return saved;
+        }
+        throw error;
+      }
     },
     onError: (error, attempt) => {
-      const status = error && typeof error === 'object' && 'status' in error ? Number(error.status) : 0;
+      const status = isAxiosError(error) ? error.response?.status : undefined;
       if (status === 400 || status === 422) {
         dispatch(actions.finishCheckout({ key: pendingKey, requestId: attempt.requestId, userId: session.user.id, placed: false }));
       }

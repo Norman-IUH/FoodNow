@@ -55,7 +55,7 @@ export function FoodGrid({ entries }: { entries: { food: Food; reason?: string; 
   if (!entries.length) return <Panel><Copy>Chưa có món phù hợp.</Copy></Panel>;
   return <XStack flexWrap="wrap" gap={12}>{entries.map(({ food, reason, score }) => <YStack key={food.id} width={cardWidth}>
     <Panel><FoodPhoto food={food} /><Text fontSize={18} fontWeight="700" color={colors.ink}>{food.name}</Text>
-      <Copy>{money(food.price)} · {food.category}</Copy>{reason && <Copy>{reason}{score ? ` · ${score} điểm` : ''}</Copy>}
+      <Copy>{money(food.price)} · {food.category}</Copy>{!!reason && <Copy>{reason}{score ? ` · ${score} điểm` : ''}</Copy>}
       <Action secondary onPress={() => router.push({ pathname: '/food/[id]', params: { id: food.id } })}>Xem món</Action>
     </Panel>
   </YStack>)}</XStack>;
